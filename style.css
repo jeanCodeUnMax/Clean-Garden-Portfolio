@@ -7,4 +7,4 @@
 
 .nutn-explain{margin-top:11px}.nutn-explain strong,.project-card p strong{color:var(--ink)}
 
-.benchmark-title{margin-top:24px}.benchmark-bars .bar-row{grid-template-columns:128px minmax(0,1fr) 75px}.benchmark-bars{margin-top:14px}@media(max-width:690px){.benchmark-bars .bar-row{grid-template-columns:102px minmax(0,1fr) 65px}}
+.benchmark-title{margin-top:24px}
