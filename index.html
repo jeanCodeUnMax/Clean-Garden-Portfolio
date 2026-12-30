@@ -106,7 +106,7 @@
       <h3>NUTN · Orchestration cognitive</h3><p><strong>Neural Universal Task Navigator.</strong> Moteur léger et déterministe de workflows JSON, compatible avec les nœuds n8n pris en charge. JavaScript natif (Node.js 24+), sans dépendances NPM externes au moteur.</p>
       <p class="nutn-explain"><strong>Architecture.</strong> Préfixe qualifie la tâche et ses critères de réussite ; le routage choisit Direct, CODA ou OODA ; le moteur exécute les opérations supportées ; Suffixe vise à contrôler les résultats et les preuves avant livraison.</p>
       <p class="nutn-explain"><strong>Recherche cognitive.</strong> Des penseurs spécialisés questionnent les hypothèses, décomposent les tâches, vérifient la cohérence et recherchent les contre-exemples. Anticiper les conséquences est un objectif de recherche, non une conscience réelle.</p>
-      <div class="mini-proof"><strong>94/94</strong> tests automatisés réussis · <strong>10/10</strong> primitives qualifiées.</div>
+      <div class="mini-proof"><strong>0,236 s</strong> NUTN contre 7,49 s n8n au démarrage à froid, sur le même workflow atelier ; sept exécutions réussies pour chacun.</div>
       <p class="limit">Qualification hors ligne : 327/336 cas (97,32 %) et 10/10 contrôles de reproductibilité. Le routage ne prouve pas l'exécution ; ces résultats de laboratoire ne constituent pas une validation globale ni de production. NUTN ne remplace pas intégralement n8n.</p>
       <a class="text-link" href="#preuve-nutn">Voir les résultats de qualification <span aria-hidden="true">↓</span></a>
     </article>
@@ -145,6 +145,14 @@
           <div class="bar-row"><span>Qualification</span><div class="track"><div style="width:97.3214286%"></div></div><b>327/336</b></div>
           <div class="bar-row"><span>Reproductibilité</span><div class="track"><div style="width:100%"></div></div><b>10/10</b></div>
         </div><p class="limit">97,32 % sur la qualification hors ligne : un résultat de laboratoire, pas une certification ni une validation de tous les workflows en production.</p>
+        <h3 class="benchmark-title">Comparatif moteur · atelier fictif</h3>
+        <p>19/12/2026 : même workflow, même machine, 7/7 exécutions réussies pour chacun, sorties identiques (4 commandes fictives prêtes, 2 doublons écartés, quantité contradictoire bloquée).</p>
+        <div class="bars benchmark-bars" aria-label="Temps médian de démarrage à froid : NUTN 0,236 seconde ; n8n 7,49 secondes. Mémoire NUTN 47 Mio contre 434 Mio n8n">
+          <div class="bar-row"><span>NUTN · temps</span><div class="track"><div style="width:3.1508678%"></div></div><b>0,236 s</b></div>
+          <div class="bar-row"><span>n8n · temps</span><div class="track"><div style="width:100%"></div></div><b>7,49 s</b></div>
+          <div class="bar-row"><span>NUTN · mémoire</span><div class="track"><div style="width:10.8294931%"></div></div><b>47 Mio</b></div>
+          <div class="bar-row"><span>n8n · mémoire</span><div class="track"><div style="width:100%"></div></div><b>434 Mio</b></div>
+        </div><p class="limit">Environ 32 fois plus rapide au démarrage et 89 % de mémoire en moins sur cet essai seulement. Cette comparaison ne s'applique pas à un serveur n8n déjà démarré.</p>
       </article>
       <article class="proof-card">
         <h3>Versions & restauration</h3><p>Clean Garden : état des sauvegardes sources privées, au 30 décembre 2026.</p>
