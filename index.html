@@ -91,6 +91,39 @@
       <a class="text-link" href="https://portfolio.webman.ovh/projets/webman-arcade/">Fiche et démonstrateurs documentés <span aria-hidden="true">↗</span></a>
     </div>
   </article>
+  <article class="gesture-feature" id="geste-dessin" aria-labelledby="gesture-title">
+    <div class="gesture-heading"><div><div class="eyebrow">01B / Recherche appliquée</div><h3 id="gesture-title">Du geste au dessin assisté</h3></div><span class="status verified">Prototype testé</span></div>
+    <div class="gesture-body">
+      <figure class="gesture-figure">
+        <svg viewBox="0 0 520 340" role="img" aria-labelledby="gesture-svg-title gesture-svg-desc">
+          <title id="gesture-svg-title">Modèle d'apprentissage minimaliste du pointeur</title><desc id="gesture-svg-desc">Trois entrées sont reliées par six poids à deux neurones linéaires qui calculent les coordonnées X et Y du pointeur. Le tracé approximatif devient ensuite une forme géométrique reconnue.</desc>
+          <rect x="1" y="1" width="518" height="338" rx="18" fill="#111e2a" stroke="#304958"/>
+          <text x="24" y="29" fill="#9bb3c0" font-size="12" letter-spacing="1.5">3 ENTRÉES · 2 NEURONES · 6 POIDS</text>
+          <g stroke="#4d9d91" stroke-width="2.2" fill="none" opacity=".92"><path d="M75 73L220 85M75 73L220 155M75 120L220 85M75 120L220 155M75 167L220 85M75 167L220 155"/></g>
+          <g fill="#183c42" stroke="#76e8c1" stroke-width="2"><circle cx="60" cy="73" r="15"/><circle cx="60" cy="120" r="15"/><circle cx="60" cy="167" r="15"/><circle cx="248" cy="85" r="28"/><circle cx="248" cy="155" r="28"/></g>
+          <g fill="#d9f5ef" font-size="13" text-anchor="middle"><text x="60" y="77">e₁</text><text x="60" y="124">e₂</text><text x="60" y="171">e₃</text><text x="248" y="89">Σ</text><text x="248" y="159">Σ</text></g>
+          <g stroke="#9fe7d2" fill="none" stroke-width="2"><path d="M276 85h82m-8-6 8 6-8 6M276 155h82m-8-6 8 6-8 6"/></g>
+          <g fill="#173745" stroke="#77bcd2"><rect x="366" y="64" width="88" height="42" rx="8"/><rect x="366" y="134" width="88" height="42" rx="8"/></g>
+          <g fill="#f3f6f7" font-size="15" font-weight="650" text-anchor="middle"><text x="410" y="90">X écran</text><text x="410" y="160">Y écran</text></g>
+          <path d="M24 201h472" stroke="#34515f"/>
+          <text x="24" y="222" fill="#9bb3c0" font-size="12" letter-spacing="1.5">DU TRACÉ LIBRE À LA FORME</text>
+          <g stroke="#395766" fill="#132a36"><rect x="28" y="238" width="180" height="83" rx="10"/><rect x="312" y="238" width="180" height="83" rx="10"/></g>
+          <path d="M76 296l18-43 64 6-3 40-68 5 5-7" fill="none" stroke="#b3c8d0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+          <path d="M220 280h80m-9-7 9 7-9 7" fill="none" stroke="#76e8c1" stroke-width="2.5"/>
+          <rect x="358" y="252" width="88" height="55" rx="2" fill="none" stroke="#76e8c1" stroke-width="3"/><g fill="#e1fff8"><circle cx="358" cy="252" r="3"/><circle cx="446" cy="252" r="3"/><circle cx="446" cy="307" r="3"/><circle cx="358" cy="307" r="3"/></g>
+        </svg><figcaption class="caption">Schéma du principe ; tracé illustratif, pas une mesure ni une capture.</figcaption>
+      </figure>
+      <div>
+        <p>Un mouvement du casque devient une coordonnée d'écran. Le modèle M utilise six coefficients ; sa réécriture L sous forme de deux neurones linéaires offre la même transformation numérique, sans modèle de langage.</p>
+        <div class="mini-proof"><strong>4 096 + 124</strong> poses synthétiques et observations historiques : équivalence numérique M/L à la tolérance flottante, sans avantage physique démontré.</div>
+        <p class="limit">Un modèle non linéaire N (tanh, 20 paramètres) a aussi été testé. Sur validation rétrospective, l'erreur médiane M était de 29,40 px contre 47,49 px pour N. N était utilisable lors de l'essai humain, avec un décalage horizontal : M reste la référence préservée.</p>
+      </div>
+    </div>
+    <div class="gesture-results">
+      <div class="gesture-result"><h4>Shape Lab V2 · formes</h4><strong>60,8 % → 96 %</strong><p>Sur les mêmes 3 500 tracés irréguliers synthétiques. Refus des formes inconnues : 90,86 % → 95,29 %.</p><p class="gesture-small">Essai réel : cercle, carré, rectangle et losange reconnus par Webman. Validation qualitative, sans score humain ; V1 conservée.</p></div>
+      <div class="gesture-result"><h4>Glyph HEX · symboles</h4><strong>501/640</strong><p>78,28 % sur 16 symboles manuscrits UJI, jeu de test réservé de 20 auteurs.</p><p class="gesture-small">A et 1 jugés ambigus à l'essai. Prochaine étape : capitales tracées en bâtons.</p></div>
+    </div>
+  </article>
   <div class="projects-grid">
     <article class="project-card">
       <div class="card-top"><span class="number">02</span><span class="status research">Recherche mesurée</span></div>
