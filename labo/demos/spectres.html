@@ -1,113 +1,202 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spectres matériaux · Webman Labo</title><style>:root{color-scheme:dark;--bg:var(--theme-background);--panel:var(--theme-panel);--line:var(--theme-border);--ink:var(--theme-text);--muted:var(--theme-muted);--mint:var(--theme-accent)}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}.demo{width:min(calc(100% - 36px),1120px);margin:40px auto}.demo h1{font-size:clamp(34px,5vw,58px);line-height:1.04;margin:12px 0}.demo p{color:var(--muted);max-width:80ch}.tag{color:var(--mint);letter-spacing:.13em;font-weight:750;font-size:.8rem;text-transform:uppercase}.return{color:var(--mint);text-decoration:none}.note{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel)}.switch{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.switch label{cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px}.switch input{accent-color:var(--mint)}.switch label:has(input:checked){outline:2px solid var(--mint)}figure{margin:0}.preview{display:none}#caseA:checked~.showcase .a,#caseB:checked~.showcase .b{display:block}.showcase{flex-basis:100%}.preview img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}figcaption{margin:10px 0;color:var(--muted)}.switch{position:relative}.switch>input{position:absolute;opacity:0;width:1px;height:1px}.switch>input:focus-visible+label{outline:2px solid white}#caseA:checked+label,#caseB:checked+label{border-color:var(--mint);color:var(--mint)}@media(max-width:600px){.demo{margin:24px auto}.switch label{padding:10px}}</style><style data-webman-shared>/* Source unique du thème Webman. Modifier les valeurs ici puis exécuter build.py.
-   Les SVG d’illustration et le cadre vert fonctionnel ne sont pas recolorés automatiquement.
-   Les tokens detail-* préservent les nuances des composants historiques. */
-:root {
-  --theme-accent: #78e7bb;
-  --theme-accent-alpha-09: #78e7bb16;
-  --theme-accent-alpha-53: #78e7bb88;
-  --theme-action-bg: #132330;
-  --theme-arcade-halo: #153443;
-  --theme-arcade-icon-bg: #142c39;
-  --theme-arcade-info: #76cfff;
-  --theme-arcade-lead: #d9e7ef;
-  --theme-arcade-text: #eef6fa;
-  --theme-arcade-visual: #0b1821;
-  --theme-arcade-warning: #fbd27c;
-  --theme-background: #0e1821;
-  --theme-black: #000;
-  --theme-border: #314854;
-  --theme-detail-101b25: #101b25;
-  --theme-detail-101e29: #101e29;
-  --theme-detail-12232e: #12232e;
-  --theme-detail-122635: #122635;
-  --theme-detail-142b34: #142b34;
-  --theme-detail-172b37: #172b37;
-  --theme-detail-18342f: #18342f;
-  --theme-detail-183c37: #183c37;
-  --theme-detail-1d423b: #1d423b;
-  --theme-detail-304454: #304454;
-  --theme-detail-3a3125: #3a3125;
-  --theme-detail-3b665f: #3b665f;
-  --theme-detail-3c625b: #3c625b;
-  --theme-detail-3c7268: #3c7268;
-  --theme-detail-46746e: #46746e;
-  --theme-detail-4dab9a: #4dab9a;
-  --theme-detail-4f6571: #4f6571;
-  --theme-detail-506575: #506575;
-  --theme-detail-5d8c85: #5d8c85;
-  --theme-detail-6cceab: #6cceab;
-  --theme-detail-816942: #816942;
-  --theme-detail-8da5b3: #8da5b3;
-  --theme-detail-9a8151: #9a8151;
-  --theme-detail-9a81510a: #9a81510a;
-  --theme-detail-9af1c6: #9af1c6;
-  --theme-detail-9eb3bd: #9eb3bd;
-  --theme-detail-a8bec5: #a8bec5;
-  --theme-detail-aac0bb: #aac0bb;
-  --theme-detail-af8d56: #af8d56;
-  --theme-detail-b4f8d9: #b4f8d9;
-  --theme-detail-c5dcd7: #c5dcd7;
-  --theme-detail-cfdfdf: #cfdfdf;
-  --theme-detail-d1c7af: #d1c7af;
-  --theme-detail-d2e2df: #d2e2df;
-  --theme-detail-d2e3e1: #d2e3e1;
-  --theme-detail-d4dfe2: #d4dfe2;
-  --theme-detail-d4e0df: #d4e0df;
-  --theme-detail-d7e4e6: #d7e4e6;
-  --theme-detail-dce7e7: #dce7e7;
-  --theme-detail-ecd59e: #ecd59e;
-  --theme-detail-f4d197: #f4d197;
-  --theme-footer-background: #0b141d;
-  --theme-halo: #1a303e;
-  --theme-indicator-glow: #76f65c44;
-  --theme-indicator-green: #76f6b0;
-  --theme-info: #82c3e9;
-  --theme-key-bg: #1a2934;
-  --theme-key-border: #395164;
-  --theme-muted: #b9c9cc;
-  --theme-notice-bg: #211e18;
-  --theme-notice-border: #6c5a35;
-  --theme-notice-text: #f4dfb8;
-  --theme-on-accent: #102f2a;
-  --theme-panel: #172733;
-  --theme-panel-subtle: #13222d;
-  --theme-route-bg: #0e202d;
-  --theme-screen-bg: #0b1c28;
-  --theme-screen-border: #426272;
-  --theme-success-bg: #173d35;
-  --theme-success-border: #337758;
-  --theme-text: #f4f6f5;
-  --theme-warning: #e5c181;
-  --theme-warning-bg: #382c1c;
-  --theme-warning-border: #745729;
-  --theme-white: #fff;
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webman Labo | Spectres de matériaux V1</title>
+<style>
+:root{color-scheme:dark;--bg:#081319;--panel:#10242e;--line:#31505c;--fg:#e9f4f3;--muted:#aec3c5;--accent:#65e8c5;--warn:#ffc078}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 8% 0%,#153d43 0,var(--bg) 42%);font:16px/1.5 system-ui,sans-serif;color:var(--fg)}main{max-width:1160px;margin:auto;padding:clamp(20px,4vw,48px)}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.04;margin:8px 0 16px;letter-spacing:-.04em}h2{font-size:22px;margin-top:0}h3{margin:0}p{color:var(--muted);max-width:84ch}small{color:var(--muted)}.eyebrow{font-size:12px;letter-spacing:.13em;color:var(--accent);font-weight:750;text-transform:uppercase}.badge{display:inline-block;border:1px solid #47726d;background:#15393b;color:var(--accent);border-radius:8px;padding:7px 12px;font-size:13px;font-weight:650}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:20px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}.sep{border-top:1px solid var(--line);margin:18px 0}
+button,select{font:inherit;color:var(--fg);background:#193840;border:1px solid #507885;border-radius:8px;padding:9px 14px;cursor:pointer}button.primary{background:var(--accent);color:#082c26;border-color:var(--accent);font-weight:750}button:hover,select:hover{border-color:var(--accent)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--warn);outline-offset:3px}input[type=range]{width:min(310px,100%);accent-color:var(--accent)}label{font-weight:650}.value{color:var(--accent);font-weight:750}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px}.metric{border:1px solid var(--line);padding:13px;border-radius:10px}.metric strong{display:block;color:var(--accent);font-size:clamp(24px,4vw,36px)}.metric small{display:block}
+.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:right;border-bottom:1px solid var(--line);padding:9px;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--muted)}td.best{color:var(--accent);font-weight:bold}.warn{color:var(--warn)}.note{border-left:3px solid var(--warn);padding-left:12px}
+#bars{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end;min-height:180px;padding:8px 0}.band{text-align:center}.pair{display:flex;justify-content:center;align-items:end;gap:4px;height:135px}.bar{width:24%;min-width:9px;max-width:30px;border-radius:4px 4px 0 0;background:#72d7c6}.bar.read{background:#7195db}.band output{font-size:12px}.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.key::before{content:'';display:inline-block;width:10px;height:10px;background:#72d7c6;margin-right:5px;border-radius:2px}.key.read::before{background:#7195db}.result{border-left:3px solid var(--accent);padding-left:12px;margin:16px 0}.result strong{font-size:24px;color:var(--accent)}footer{margin-top:24px}
+@media(max-width:500px){main{padding:16px}.card{padding:14px}.grid{grid-template-columns:1fr}}
+</style></head>
+<body><nav aria-label="Navigation du laboratoire" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 auto 20px;max-width:1120px;padding:12px;border:1px solid #40617a;border-radius:12px;background:#142436;color:#d9ecff;font:15px system-ui"><a style="color:#67e8ba;font-weight:700" href="../">← Retour au Webman Labo</a><a style="color:#d9ecff" href="./surface.html">Surface</a><a style="color:#d9ecff" href="./plaque.html">Plaque</a><a style="color:#d9ecff" href="./spectres.html">Spectres</a></nav><main><header><span class="eyebrow">Webman Labo · Expérience indépendante</span><h1>Lire une signature<br>de couleur fictive.</h1><p>Une expérience pédagogique déterministe sur des matériaux immobiles. Six bandes abstraites B1 à B6, sans longueur d'onde réelle. Toutes les valeurs sont inventées, pas des données Pellenc.</p><span class="badge">Hors ligne · Aucun appareil ni action automatique</span></header>
+<div class="grid"><section class="card" aria-labelledby="sample-title"><h2 id="sample-title">01 / Un échantillon</h2>
+<div class="row"><label for="material">Classe fictive</label><select id="material"><option>PET clair</option><option>PET foncé</option><option>PEHD</option><option>Inconnu</option></select></div>
+<div class="row"><label for="noise">Bruit artificiel</label><input id="noise" type="range" min="0" max="25" value="6" step="1"><output id="noiseValue" class="value" for="noise">6 %</output></div>
+<div class="row"><button id="sample" class="primary">Nouvel échantillon</button><small id="sampleId"></small></div>
+<div id="bars" aria-label="Comparaison des six valeurs de luminance abstraite"></div><div class="legend"><span class="key read">Lecture 1</span><span class="key">Moyenne des 3 lectures</span></div>
+<div class="result" aria-live="polite"><small>Décision avec refus, trois lectures</small><br><strong id="answer"></strong><p id="details"></p><small id="agreement"></small></div><p class="note">Le refus « Inconnu » est une abstention, pas l'identification d'une matière. Une répétition stable n'est pas forcément correcte.</p>
+</section>
+<section class="card" aria-labelledby="benchmark-title"><h2 id="benchmark-title">02 / 400 échantillons de test</h2><p>180 références connues d'apprentissage (60 par classe) et 320 exemples de validation séparés. Les seuils restent fixes, même quand tu modifies le bruit. Les 400 exemples de contrôle sont les mêmes pour les trois méthodes.</p>
+<div class="metrics"><div class="metric"><small>A · choix forcé</small><strong id="baseline"></strong><small id="baseN"></small></div><div class="metric"><small>B · lecture + refus</small><strong id="single"></strong><small id="singleN"></small></div><div class="metric"><small>C · trois lectures + refus</small><strong id="repeated"></strong><small id="repeatN"></small></div></div>
+<div class="sep"></div><div class="tablewrap"><table aria-label="Scores comparés"><thead><tr><th>Mesure</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody id="comparisons"></tbody></table></div>
+<p id="calibration"></p><p id="repeatability"></p>
+<div class="row"><button id="csv">Exporter CSV</button><button id="json">Exporter JSON</button></div><small>Exports locaux des 400 éléments fictifs, sans capteur réel, compte ni réseau.</small></section></div>
+<section class="card" aria-labelledby="matrix-title"><h2 id="matrix-title">03 / Matrice de confusion — méthode C</h2><p>Lignes : classe attendue. Colonnes : réponse du programme. Une case hors diagonale révèle un refus ou une confusion.</p><div class="tablewrap"><table id="matrix"><thead></thead><tbody></tbody></table></div><p id="limitation" class="warn"></p></section>
+<footer><span class="eyebrow">Limite scientifique</span><p>Les résultats évaluent seulement ce générateur arbitraire. Rien ne démontre la reconnaissance d'un vrai plastique, la précision d'un spectromètre ou un usage industriel. La suite scientifique serait une étude indépendante de mesures réelles de coupons immobiles et une validation adaptée, sans commande de machine.</p></footer></main>
+<script>(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.Spectres = api;
+}(typeof globalThis === 'object' ? globalThis : this, function () {
+  'use strict';
+  // Valeurs arbitraires sans longueur d'onde, unité ou correspondance physique.
+  const KNOWN = ['PET clair', 'PET foncé', 'PEHD'];
+  const UNKNOWN = 'Inconnu';
+  const LABELS = [...KNOWN, UNKNOWN];
+  const PROFILES = Object.freeze({
+    'PET clair': [.76,.48,.69,.34,.65,.49],
+    'PET foncé': [.40,.65,.38,.59,.35,.60],
+    'PEHD': [.53,.32,.48,.79,.53,.27],
+    'Inconnu': [[.30,.76,.35,.24,.71,.46],
+                [.67,.44,.60,.47,.70,.44],
+                [.50,.43,.49,.61,.45,.42]]
+  });
+  const clamp = x => Math.max(0, Math.min(1, x));
+  function seedRng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function sym(rng) { return 2 * rng() - 1; }
+  function checkVector(v) {
+    if (!Array.isArray(v) || v.length !== 6 || !v.every(x => Number.isFinite(x) && x >= 0 && x <= 1)) throw new TypeError('Six valeurs normalisées requises');
+  }
+  function specimen(label, rng) {
+    if (!LABELS.includes(label)) throw new RangeError('Classe fictive inconnue');
+    const template = label === UNKNOWN ? PROFILES[UNKNOWN][Math.floor(rng() * PROFILES[UNKNOWN].length)] : PROFILES[label];
+    return template.map(x => clamp(x + .065 * sym(rng)));
+  }
+  function observe(v, noise, rng) {
+    checkVector(v);
+    if (!Number.isFinite(noise) || noise < 0 || noise > .3) throw new RangeError('Bruit fictif hors intervalle 0–0,3');
+    return v.map(x => clamp(x + noise * sym(rng)));
+  }
+  function mean(vectors) {
+    if (!vectors.length) throw new RangeError('Aucune lecture');
+    vectors.forEach(checkVector);
+    return vectors[0].map((_, i) => vectors.reduce((sum, v) => sum + v[i], 0) / vectors.length);
+  }
+  function distance(a, b) {
+    checkVector(a); checkVector(b);
+    return Math.sqrt(a.reduce((s, v, i) => s + (v - b[i]) ** 2, 0) / a.length);
+  }
+  function samples(seed, perClass, noise) {
+    const rng = seedRng(seed);
+    return LABELS.flatMap(label => Array.from({length: perClass}, (_, i) => {
+      const latent = specimen(label, rng);
+      const readings = Array.from({length: 3}, () => observe(latent, noise, rng));
+      return {id: label + '-' + (i + 1), truth: label, readings, mean: mean(readings)};
+    }));
+  }
+  const SPLIT = Object.freeze({train: 101, validation: 2202, test: 88003});
+  function train() {
+    // Moyennes des échantillons d'apprentissage; inconnus exclus des références.
+    const rows = samples(SPLIT.train, 60, .06);
+    return Object.fromEntries(KNOWN.map(label => [label, mean(rows.filter(r => r.truth === label).map(r => r.mean))]));
+  }
+  function ranking(v, refs) {
+    return KNOWN.map(label => ({label, d: distance(v, refs[label])})).sort((a,b) => a.d-b.d || KNOWN.indexOf(a.label)-KNOWN.indexOf(b.label));
+  }
+  function score(v, refs) {
+    const ranked = ranking(v, refs);
+    return {winner:ranked[0].label, distance:ranked[0].d, margin:ranked[1].d-ranked[0].d};
+  }
+  function predict(s, gate) {
+    return s.distance > gate.maxDistance || s.margin < gate.minMargin ? UNKNOWN : s.winner;
+  }
+  function counts(truth, predicted) {
+    if (truth.length !== predicted.length || !truth.length) throw new RangeError('Lots incompatibles');
+    const matrix = Object.fromEntries(LABELS.map(t => [t, Object.fromEntries(LABELS.map(p => [p,0]))]));
+    for (let i=0;i<truth.length;i++) {
+      if (!LABELS.includes(truth[i]) || !LABELS.includes(predicted[i])) throw new RangeError('Classe hors catalogue');
+      matrix[truth[i]][predicted[i]]++;
+    }
+    const knownTotal = truth.filter(x=>x!==UNKNOWN).length, unknownTotal=truth.length-knownTotal;
+    const knownCorrect = KNOWN.reduce((s,k)=>s+matrix[k][k],0);
+    const unknownRejected = matrix[UNKNOWN][UNKNOWN];
+    const total = truth.length;
+    return {matrix,total,knownTotal,unknownTotal,knownCorrect,unknownRejected,
+      correct:knownCorrect+unknownRejected,incorrect:total-knownCorrect-unknownRejected,
+      knownRejected:KNOWN.reduce((s,k)=>s+matrix[k][UNKNOWN],0),
+      unknownAccepted:unknownTotal-unknownRejected,
+      accuracy:(knownCorrect+unknownRejected)/total,
+      knownAccuracy:knownTotal?knownCorrect/knownTotal:0,
+      unknownRejection:unknownTotal?unknownRejected/unknownTotal:0,
+      balanced:(knownTotal&&unknownTotal)?(knownCorrect/knownTotal+unknownRejected/unknownTotal)/2:0};
+  }
+  function calibrate(refs) {
+    // Règle de refus fixée une seule fois sur le lot de validation, jamais sur le test.
+    const val = samples(SPLIT.validation,80,.06);
+    const ys=val.map(r=>r.truth), scores=val.map(r=>score(r.mean,refs));
+    let best=null;
+    for (const maxDistance of [.045,.055,.065,.075,.09,.11,.14])
+      for (const minMargin of [.005,.015,.025,.04,.055,.07]) {
+        const gate={maxDistance,minMargin};
+        const metrics=counts(ys,scores.map(s=>predict(s,gate)));
+        if (!best || metrics.balanced > best.metrics.balanced) best={gate,metrics};
+      }
+    return best;
+  }
+  const refs=train(), calibration=calibrate(refs);
+  function analyze(row) {
+    const first=score(row.readings[0],refs), repeated=score(row.mean,refs);
+    const individual=row.readings.map(v=>predict(score(v,refs),calibration.gate));
+    return {truth:row.truth,id:row.id,readings:row.readings,mean:row.mean,
+      first:first.winner, single:predict(first,calibration.gate), repeated:predict(repeated,calibration.gate),
+      individual, unanimous:individual.every(x=>x===individual[0]), score:repeated};
+  }
+  function evaluate(noise) {
+    const rows=samples(SPLIT.test,100,noise).map(analyze), truth=rows.map(r=>r.truth);
+    return {noise,count:rows.length,seed:SPLIT.test,calibration,refs,
+      baseline:counts(truth,rows.map(r=>r.first)),
+      single:counts(truth,rows.map(r=>r.single)),
+      repeated:counts(truth,rows.map(r=>r.repeated)),
+      unanimous:rows.filter(r=>r.unanimous).length,rows};
+  }
+  function example(label, noise, seed) {
+    const rng=seedRng(seed);
+    const latent=specimen(label,rng);
+    const readings=Array.from({length:3},()=>observe(latent,noise,rng));
+    return analyze({truth:label,id:'exemple-'+seed,readings,mean:mean(readings)});
+  }
+  function csv(result) {
+    return ['id;classe_fictive;reference_forcee;lecture_unique_avec_refus;trois_lectures_avec_refus;accord_3_lectures',
+      ...result.rows.map(r=>[r.id,r.truth,r.first,r.single,r.repeated,r.unanimous?'oui':'non'].join(';'))].join('\r\n')+'\r\n';
+  }
+  return {KNOWN,UNKNOWN,LABELS,SPLIT,seedRng,checkVector,specimen,observe,mean,distance,samples,train,ranking,score,predict,counts,calibrate,refs,calibration,evaluate,example,csv};
+}));
+</script>
+<script>
+'use strict';
+const S=globalThis.Spectres;
+const q=id=>document.getElementById(id);
+const pct=x=>(x*100).toFixed(1).replace('.',',')+' %';
+const num=x=>String(x);
+const fmt=x=>x.toFixed(3).replace('.',',');
+let seed=401, result, ex;
+function el(tag,txt){const x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;return x;}
+function sample(){ex=S.example(q('material').value,Number(q('noise').value)/100,seed);q('sampleId').textContent='Graine '+seed;
+  q('answer').textContent=ex.repeated;q('details').textContent='A : '+ex.first+' · B : '+ex.single+' · C : '+ex.repeated;
+  q('agreement').textContent='Distance à la référence (écart abstrait) : '+fmt(ex.score.distance)+' · réponses isolées : '+ex.individual.join(' / ');
+  const bars=q('bars');bars.replaceChildren();
+  for(let i=0;i<6;i++){const band=el('div');band.className='band';const pair=el('div');pair.className='pair';
+    for(const [v,cls] of [[ex.readings[0][i],'bar read'],[ex.mean[i],'bar']]){const b=el('div');b.className=cls;b.style.height=Math.round(v*100)+'%';b.title=fmt(v);pair.append(b);}
+    band.append(pair,el('div','B'+(i+1)),el('output',fmt(ex.mean[i])));bars.append(band);}
 }
-
-
-:root{--portfolio-bg:var(--theme-background);--portfolio-accent:var(--theme-accent);--portfolio-muted:var(--theme-muted);--portfolio-line:var(--theme-border)}
-body{background:radial-gradient(ellipse at 87% 14%,var(--theme-halo) 0,transparent 36rem),var(--portfolio-bg);color:var(--theme-text)}
-.webman-shell{box-sizing:border-box;width:min(70rem,calc(100% - 2.4rem));margin:auto}
-.webman-return{display:inline-block;margin-bottom:1.1rem}
-a:focus-visible{outline:2px solid var(--portfolio-accent);outline-offset:4px}
-.webman-cardlink{color:var(--portfolio-accent);font-weight:750;display:inline-block;margin:.6rem 0;text-underline-offset:.2em}
-.webman-card{position:relative}
-.webman-card:hover{border-color:var(--portfolio-accent)}
-.webman-cardlink::after{content:"";position:absolute;inset:0;border-radius:inherit}
-.webman-access{scroll-margin:1rem;background:var(--theme-panel);border:1px solid var(--portfolio-line);border-radius:16px;padding:1.2rem;margin:.75rem 0}
-.webman-access:target{border-color:var(--portfolio-accent);outline:2px solid var(--portfolio-accent)}
-.webman-owner{display:inline-block;color:var(--portfolio-accent);font-weight:750;padding:.6rem 1rem;border:1px solid var(--portfolio-line);border-radius:.5rem;text-decoration:none}
-.skip:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.skip:focus{position:absolute;z-index:2;background:var(--theme-accent);color:var(--theme-background);padding:.6rem;top:.3rem;left:.3rem}
-
-header.shell,footer.shell{box-sizing:border-box;width:min(70rem,calc(100% - 2.4rem));margin:auto;font-family:system-ui,sans-serif;font-weight:400;line-height:1.55;letter-spacing:normal}
-header.shell{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.7rem;border:0;border-bottom:1px solid var(--theme-border);padding:0;color:var(--theme-text);font-size:1rem}
-header.shell a{color:inherit;text-underline-offset:.25em}
-header.shell .brand{display:block;font-weight:850;font-size:.81rem;letter-spacing:.13em;text-decoration:none;white-space:nowrap;line-height:1.55;margin:0;padding:0}
-header.shell .brand span{display:inline-grid;place-items:center;width:1.75rem;height:1.75rem;background:var(--theme-accent);color:var(--theme-on-accent);border-radius:.35rem;margin-right:.28rem}
-header.shell nav{display:flex;gap:clamp(.65rem,3vw,2rem);align-items:normal;justify-content:normal;font-size:1rem;line-height:1.55;margin:0;padding:0}
-header.shell nav a{font-size:.92rem;color:var(--theme-muted);text-decoration:none;padding:.55rem 0;font-weight:400;line-height:1.55;letter-spacing:normal;margin:0}
-header.shell nav [aria-current]{color:var(--theme-accent);text-decoration:underline}
-footer.shell{display:flex;justify-content:space-between;align-items:normal;gap:.5rem;border:0;border-top:1px solid var(--theme-border);padding:1.2rem 0;color:var(--theme-muted);font-size:.88rem}
-@media(max-width:28rem){header.shell,footer.shell{width:calc(100% - 1.5rem)}header.shell nav a{font-size:.82rem}}
-header.shell .brand{align-items:normal;gap:normal}header.shell nav{font-weight:400;color:var(--theme-text)}
-.webman-return{color:var(--theme-muted);text-underline-offset:.25em}
-</style></head><body><header class="shell"><a class="brand" href="https://portfolio.webman.ovh/#/accueil"><span aria-hidden="true">W</span> WEBMAN</a><nav aria-label="Navigation principale"><a href="https://portfolio.webman.ovh/#/accueil">Accueil</a><a href="https://portfolio.webman.ovh/#/projets" aria-current="page">Projets</a><a href="https://portfolio.webman.ovh/#/parcours">Parcours</a></nav></header><main class="demo"><a class="return" href="../">← Retour au Webman Labo</a><nav aria-label="Autres démonstrations" style="display:flex;gap:18px;flex-wrap:wrap;margin:14px 0"><a class="return" href="./surface.html">Surface</a><a class="return" href="./plaque.html">Plaque</a><a class="return" href="./spectres.html">Spectres</a></nav><p class="tag">Démonstration · rejeu public</p><h1>Spectres matériaux</h1><p>Comparer deux niveaux de bruit sur le même lot de 400 signatures fictives.</p><p class="note">Choisis un cas pour afficher une capture réelle du prototype exécuté. Les contrôles visibles dans la capture ne sont pas actifs : ce rejeu public présente les résultats vérifiés, tandis que le moteur complet reste dans le laboratoire privé. Données exclusivement synthétiques.</p><div class="switch" aria-label="Choisir le cas"><input type="radio" name="cas" id="caseA" checked><label for="caseA">Bruit 6 % · 396/400</label><input type="radio" name="cas" id="caseB"><label for="caseB">Bruit 25 % · 162/400</label><div class="showcase"><figure class="preview a"><img src="spectres-6.png" alt="Capture du prototype : Bruit 6 % · 396/400"><figcaption>La méthode C obtient 396 réponses correctes sur 400 dans ce lot synthétique.</figcaption></figure><figure class="preview b"><img src="spectres-25.png" alt="Capture du prototype : Bruit 25 % · 162/400"><figcaption>La même méthode obtient 162 réponses correctes sur 400 ; de nombreuses signatures sont refusées.</figcaption></figure></div></div><p><a class="return" href="../">← Revenir aux autres expériences</a></p></main><footer class="shell">Jean-Sébastien Santilli <span>Portfolio Webman</span></footer></body></html>
+function render(){
+  const n=Number(q('noise').value);q('noiseValue').textContent=n+' %';result=S.evaluate(n/100);
+  for(const [name,id,nId] of [['baseline','baseline','baseN'],['single','single','singleN'],['repeated','repeated','repeatN']]){
+    q(id).textContent=pct(result[name].accuracy);q(nId).textContent=result[name].correct+' / '+result.count;}
+  const rows=q('comparisons');rows.replaceChildren();
+  for(const [title,key,ratio] of [['Connus correctement reconnus','knownAccuracy',true],['Inconnus correctement refusés','unknownRejection',true],['Connus refusés','knownRejected',false],['Inconnus acceptés à tort','unknownAccepted',false]]){
+    const tr=el('tr');tr.append(el('td',title));for(let name of ['baseline','single','repeated'])tr.append(el('td',ratio?pct(result[name][key]):num(result[name][key])));rows.append(tr);}
+  q('calibration').textContent='Seuils abstraits retenus en validation indépendante : écart max '+fmt(S.calibration.gate.maxDistance)+' ; marge minimale '+fmt(S.calibration.gate.minMargin)+'.';
+  q('repeatability').textContent=result.unanimous+' / '+result.count+' échantillons ont reçu trois décisions isolées identiques (correctes ou non).';
+  const tbl=q('matrix'); const head=tbl.querySelector('thead');head.replaceChildren();let tr=el('tr');tr.append(el('th','Attendu / réponse'));for(let l of S.LABELS)tr.append(el('th',l));head.append(tr);
+  const body=tbl.querySelector('tbody');body.replaceChildren();for(let t of S.LABELS){tr=el('tr');tr.append(el('td',t));for(let l of S.LABELS){const td=el('td',num(result.repeated.matrix[t][l]));if(t===l)td.className='best';tr.append(td);}body.append(tr);}
+  q('limitation').textContent=result.repeated.knownRejected>60?'Bruit élevé : beaucoup de matériaux connus sont refusés. Une bonne fréquence de refus ne signifie pas bonne reconnaissance.':'Même à faible bruit, certains exemples inconnus peuvent être acceptés à tort.';
+  sample();
+}
+function download(contents,type,name){const u=URL.createObjectURL(new Blob([contents],{type}));const a=el('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);}
+q('noise').addEventListener('input',render);q('material').addEventListener('change',sample);q('sample').addEventListener('click',()=>{seed++;sample();});
+q('csv').addEventListener('click',()=>download(S.csv(result),'text/csv;charset=utf-8','spectres-fictifs-test.csv'));
+q('json').addEventListener('click',()=>download(JSON.stringify(result,null,2),'application/json','spectres-fictifs-test.json'));
+render();
+</script></body></html>
