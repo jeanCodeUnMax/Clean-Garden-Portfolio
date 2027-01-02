@@ -1,0 +1,113 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Surface et mesures · Webman Labo</title><style>:root{color-scheme:dark;--bg:var(--theme-background);--panel:var(--theme-panel);--line:var(--theme-border);--ink:var(--theme-text);--muted:var(--theme-muted);--mint:var(--theme-accent)}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}.demo{width:min(calc(100% - 36px),1120px);margin:40px auto}.demo h1{font-size:clamp(34px,5vw,58px);line-height:1.04;margin:12px 0}.demo p{color:var(--muted);max-width:80ch}.tag{color:var(--mint);letter-spacing:.13em;font-weight:750;font-size:.8rem;text-transform:uppercase}.return{color:var(--mint);text-decoration:none}.note{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel)}.switch{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.switch label{cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px}.switch input{accent-color:var(--mint)}.switch label:has(input:checked){outline:2px solid var(--mint)}figure{margin:0}.preview{display:none}#caseA:checked~.showcase .a,#caseB:checked~.showcase .b{display:block}.showcase{flex-basis:100%}.preview img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}figcaption{margin:10px 0;color:var(--muted)}.switch{position:relative}.switch>input{position:absolute;opacity:0;width:1px;height:1px}.switch>input:focus-visible+label{outline:2px solid white}#caseA:checked+label,#caseB:checked+label{border-color:var(--mint);color:var(--mint)}@media(max-width:600px){.demo{margin:24px auto}.switch label{padding:10px}}</style><style data-webman-shared>/* Source unique du thème Webman. Modifier les valeurs ici puis exécuter build.py.
+   Les SVG d’illustration et le cadre vert fonctionnel ne sont pas recolorés automatiquement.
+   Les tokens detail-* préservent les nuances des composants historiques. */
+:root {
+  --theme-accent: #78e7bb;
+  --theme-accent-alpha-09: #78e7bb16;
+  --theme-accent-alpha-53: #78e7bb88;
+  --theme-action-bg: #132330;
+  --theme-arcade-halo: #153443;
+  --theme-arcade-icon-bg: #142c39;
+  --theme-arcade-info: #76cfff;
+  --theme-arcade-lead: #d9e7ef;
+  --theme-arcade-text: #eef6fa;
+  --theme-arcade-visual: #0b1821;
+  --theme-arcade-warning: #fbd27c;
+  --theme-background: #0e1821;
+  --theme-black: #000;
+  --theme-border: #314854;
+  --theme-detail-101b25: #101b25;
+  --theme-detail-101e29: #101e29;
+  --theme-detail-12232e: #12232e;
+  --theme-detail-122635: #122635;
+  --theme-detail-142b34: #142b34;
+  --theme-detail-172b37: #172b37;
+  --theme-detail-18342f: #18342f;
+  --theme-detail-183c37: #183c37;
+  --theme-detail-1d423b: #1d423b;
+  --theme-detail-304454: #304454;
+  --theme-detail-3a3125: #3a3125;
+  --theme-detail-3b665f: #3b665f;
+  --theme-detail-3c625b: #3c625b;
+  --theme-detail-3c7268: #3c7268;
+  --theme-detail-46746e: #46746e;
+  --theme-detail-4dab9a: #4dab9a;
+  --theme-detail-4f6571: #4f6571;
+  --theme-detail-506575: #506575;
+  --theme-detail-5d8c85: #5d8c85;
+  --theme-detail-6cceab: #6cceab;
+  --theme-detail-816942: #816942;
+  --theme-detail-8da5b3: #8da5b3;
+  --theme-detail-9a8151: #9a8151;
+  --theme-detail-9a81510a: #9a81510a;
+  --theme-detail-9af1c6: #9af1c6;
+  --theme-detail-9eb3bd: #9eb3bd;
+  --theme-detail-a8bec5: #a8bec5;
+  --theme-detail-aac0bb: #aac0bb;
+  --theme-detail-af8d56: #af8d56;
+  --theme-detail-b4f8d9: #b4f8d9;
+  --theme-detail-c5dcd7: #c5dcd7;
+  --theme-detail-cfdfdf: #cfdfdf;
+  --theme-detail-d1c7af: #d1c7af;
+  --theme-detail-d2e2df: #d2e2df;
+  --theme-detail-d2e3e1: #d2e3e1;
+  --theme-detail-d4dfe2: #d4dfe2;
+  --theme-detail-d4e0df: #d4e0df;
+  --theme-detail-d7e4e6: #d7e4e6;
+  --theme-detail-dce7e7: #dce7e7;
+  --theme-detail-ecd59e: #ecd59e;
+  --theme-detail-f4d197: #f4d197;
+  --theme-footer-background: #0b141d;
+  --theme-halo: #1a303e;
+  --theme-indicator-glow: #76f65c44;
+  --theme-indicator-green: #76f6b0;
+  --theme-info: #82c3e9;
+  --theme-key-bg: #1a2934;
+  --theme-key-border: #395164;
+  --theme-muted: #b9c9cc;
+  --theme-notice-bg: #211e18;
+  --theme-notice-border: #6c5a35;
+  --theme-notice-text: #f4dfb8;
+  --theme-on-accent: #102f2a;
+  --theme-panel: #172733;
+  --theme-panel-subtle: #13222d;
+  --theme-route-bg: #0e202d;
+  --theme-screen-bg: #0b1c28;
+  --theme-screen-border: #426272;
+  --theme-success-bg: #173d35;
+  --theme-success-border: #337758;
+  --theme-text: #f4f6f5;
+  --theme-warning: #e5c181;
+  --theme-warning-bg: #382c1c;
+  --theme-warning-border: #745729;
+  --theme-white: #fff;
+}
+
+
+:root{--portfolio-bg:var(--theme-background);--portfolio-accent:var(--theme-accent);--portfolio-muted:var(--theme-muted);--portfolio-line:var(--theme-border)}
+body{background:radial-gradient(ellipse at 87% 14%,var(--theme-halo) 0,transparent 36rem),var(--portfolio-bg);color:var(--theme-text)}
+.webman-shell{box-sizing:border-box;width:min(70rem,calc(100% - 2.4rem));margin:auto}
+.webman-return{display:inline-block;margin-bottom:1.1rem}
+a:focus-visible{outline:2px solid var(--portfolio-accent);outline-offset:4px}
+.webman-cardlink{color:var(--portfolio-accent);font-weight:750;display:inline-block;margin:.6rem 0;text-underline-offset:.2em}
+.webman-card{position:relative}
+.webman-card:hover{border-color:var(--portfolio-accent)}
+.webman-cardlink::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.webman-access{scroll-margin:1rem;background:var(--theme-panel);border:1px solid var(--portfolio-line);border-radius:16px;padding:1.2rem;margin:.75rem 0}
+.webman-access:target{border-color:var(--portfolio-accent);outline:2px solid var(--portfolio-accent)}
+.webman-owner{display:inline-block;color:var(--portfolio-accent);font-weight:750;padding:.6rem 1rem;border:1px solid var(--portfolio-line);border-radius:.5rem;text-decoration:none}
+.skip:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.skip:focus{position:absolute;z-index:2;background:var(--theme-accent);color:var(--theme-background);padding:.6rem;top:.3rem;left:.3rem}
+
+header.shell,footer.shell{box-sizing:border-box;width:min(70rem,calc(100% - 2.4rem));margin:auto;font-family:system-ui,sans-serif;font-weight:400;line-height:1.55;letter-spacing:normal}
+header.shell{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.7rem;border:0;border-bottom:1px solid var(--theme-border);padding:0;color:var(--theme-text);font-size:1rem}
+header.shell a{color:inherit;text-underline-offset:.25em}
+header.shell .brand{display:block;font-weight:850;font-size:.81rem;letter-spacing:.13em;text-decoration:none;white-space:nowrap;line-height:1.55;margin:0;padding:0}
+header.shell .brand span{display:inline-grid;place-items:center;width:1.75rem;height:1.75rem;background:var(--theme-accent);color:var(--theme-on-accent);border-radius:.35rem;margin-right:.28rem}
+header.shell nav{display:flex;gap:clamp(.65rem,3vw,2rem);align-items:normal;justify-content:normal;font-size:1rem;line-height:1.55;margin:0;padding:0}
+header.shell nav a{font-size:.92rem;color:var(--theme-muted);text-decoration:none;padding:.55rem 0;font-weight:400;line-height:1.55;letter-spacing:normal;margin:0}
+header.shell nav [aria-current]{color:var(--theme-accent);text-decoration:underline}
+footer.shell{display:flex;justify-content:space-between;align-items:normal;gap:.5rem;border:0;border-top:1px solid var(--theme-border);padding:1.2rem 0;color:var(--theme-muted);font-size:.88rem}
+@media(max-width:28rem){header.shell,footer.shell{width:calc(100% - 1.5rem)}header.shell nav a{font-size:.82rem}}
+header.shell .brand{align-items:normal;gap:normal}header.shell nav{font-weight:400;color:var(--theme-text)}
+.webman-return{color:var(--theme-muted);text-underline-offset:.25em}
+</style></head><body><header class="shell"><a class="brand" href="https://portfolio.webman.ovh/#/accueil"><span aria-hidden="true">W</span> WEBMAN</a><nav aria-label="Navigation principale"><a href="https://portfolio.webman.ovh/#/accueil">Accueil</a><a href="https://portfolio.webman.ovh/#/projets" aria-current="page">Projets</a><a href="https://portfolio.webman.ovh/#/parcours">Parcours</a></nav></header><main class="demo"><a class="return" href="../">← Retour au Webman Labo</a><p class="tag">Démonstration · rejeu public</p><h1>Surface et mesures</h1><p>Comparer deux plaques fictives, puis observer une situation où la comparaison doit s’abstenir.</p><p class="note">Choisis un cas pour afficher une capture réelle du prototype exécuté. Les contrôles visibles dans la capture ne sont pas actifs : ce rejeu public présente les résultats vérifiés, tandis que le moteur complet reste dans le laboratoire privé. Données exclusivement synthétiques.</p><div class="switch" aria-label="Choisir le cas"><input type="radio" name="cas" id="caseA" checked><label for="caseA">Contrôlé</label><input type="radio" name="cas" id="caseB"><label for="caseB">Éclairage inégal</label><div class="showcase"><figure class="preview a"><img src="surface-controle.png" alt="Capture du prototype : Contrôlé"><figcaption>Les zones à vérifier correspondent à la vérité synthétique de cet exemple.</figcaption></figure><figure class="preview b"><img src="surface-refus.png" alt="Capture du prototype : Éclairage inégal"><figcaption>Lorsque l’éclairage rend la comparaison ambiguë, le programme s’abstient.</figcaption></figure></div></div><p><a class="return" href="../">← Revenir aux autres expériences</a></p></main><footer class="shell">Jean-Sébastien Santilli <span>Portfolio Webman</span></footer></body></html>
